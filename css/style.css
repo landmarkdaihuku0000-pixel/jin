@@ -34,6 +34,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background: var(--color-black);
   color: var(--color-white);
   font-family: var(--font-serif);
@@ -384,6 +385,7 @@ label:focus-visible,
    ========================================================= */
 .concept {
   padding: 100px 0 120px;
+  overflow-x: clip;
 }
 
 .concept__head {
@@ -1100,7 +1102,260 @@ label:focus-visible,
 }
 
 /* =========================================================
-   Responsive（〜768px）
+   Responsive（〜1024px：タブレット・SP共通）
+   ========================================================= */
+@media (max-width: 1024px) {
+  .pc-only {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Responsive（769px〜1024px：タブレット）
+   ========================================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    width: min(100% - 64px, var(--container));
+  }
+
+  /* ---------- Header ---------- */
+  .header__inner {
+    width: calc(100% - 64px);
+  }
+
+  .gnav__list a {
+    padding: 8px 12px;
+    letter-spacing: .14em;
+  }
+
+  /* ---------- FV ---------- */
+  .fv {
+    min-height: min(calc(100svh - var(--header-h)), 640px);
+  }
+
+  /* ---------- Concept ---------- */
+  .concept {
+    padding: 88px 0 100px;
+  }
+
+  .concept__lead {
+    font-size: 24px;
+  }
+
+  .concept__title {
+    font-size: 52px;
+  }
+
+  .concept__list {
+    gap: 28px;
+    margin-top: 72px;
+  }
+
+  .concept__note {
+    left: 0;
+    font-size: 17px;
+  }
+
+  .circle {
+    width: min(100%, 220px);
+  }
+
+  .concept__name {
+    font-size: 24px;
+  }
+
+  /* ---------- Special ---------- */
+  .special__inner {
+    width: calc(100% - 64px);
+    height: 460px;
+  }
+
+  .special__vertical {
+    top: 32px;
+    font-size: 50px;
+  }
+
+  .special__panel--left .special__vertical {
+    left: 28px;
+  }
+
+  .special__panel--right .special__vertical {
+    right: 28px;
+    bottom: 32px;
+  }
+
+  .special__panel--left .special__text {
+    top: 36px;
+    left: 100px;
+    width: calc(52% - 120px);
+  }
+
+  .special__panel--right .special__text {
+    right: 100px;
+    bottom: 36px;
+    width: calc(46% - 110px);
+  }
+
+  .special__title {
+    font-size: 42px;
+  }
+
+  /* ---------- Menu ---------- */
+  .menu {
+    padding: 96px 0 100px;
+  }
+
+  .menu__grid {
+    gap: 44px 40px;
+  }
+
+  .menu__row {
+    font-size: 13px;
+  }
+
+  .menu__row dd {
+    font-size: 16px;
+  }
+
+  /* ---------- Sake ---------- */
+  .sake {
+    padding: 96px 0 88px;
+  }
+
+  .sake::before {
+    width: 440px;
+    height: 440px;
+    font-size: 300px;
+  }
+
+  .sake__inner {
+    gap: 40px;
+  }
+
+  .sake__body {
+    height: 420px;
+  }
+
+  .sake__title {
+    margin-block-end: 28px;
+  }
+
+  .sake__title-sm {
+    font-size: 28px;
+  }
+
+  .sake__title-lg {
+    margin-inline-start: 60px;
+    font-size: 42px;
+  }
+
+  .sake__text {
+    font-size: 13px;
+    line-height: 2.2;
+  }
+
+  /* ---------- Space ---------- */
+  .space {
+    padding: 96px 0;
+  }
+
+  .space__inner {
+    gap: 40px;
+  }
+
+  .space__lead {
+    font-size: 21px;
+  }
+
+  .space__title {
+    font-size: 40px;
+  }
+
+  .space__text {
+    font-size: 13px;
+  }
+
+  .space__points strong {
+    font-size: 26px;
+  }
+
+  .space__points + .btn {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* ---------- Course（横長カード） ---------- */
+  .course {
+    padding: 96px 0 100px;
+  }
+
+  .course__list {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .course__card {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 28px;
+    padding: 0;
+  }
+
+  .course__img {
+    grid-row: 1 / 4;
+  }
+
+  .course__img img {
+    height: 100%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .course__meta {
+    margin: 24px 24px 0 0;
+    font-size: 12px;
+  }
+
+  .course__name {
+    margin: 8px 24px 0 0;
+    font-size: 17px;
+  }
+
+  .course__price {
+    align-self: end;
+    margin: 12px 24px 20px 0;
+  }
+
+  .course__badge {
+    left: 16px;
+    transform: none;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer::before,
+  .footer::after {
+    opacity: .6;
+  }
+
+  .footer__main {
+    width: calc(100% - 64px);
+  }
+
+  .footer__nav .gnav__list a {
+    padding: 14px 12px;
+  }
+
+  .footer__info {
+    gap: 36px;
+  }
+
+  .info__row {
+    grid-template-columns: 6.5em 1fr;
+  }
+}
+
+/* =========================================================
+   Responsive（〜768px：SP）
    ========================================================= */
 @media (max-width: 768px) {
   :root {
@@ -1110,10 +1365,6 @@ label:focus-visible,
   body {
     font-size: 14px;
     padding-bottom: 60px;
-  }
-
-  .pc-only {
-    display: none;
   }
 
   .sp-only {
@@ -1352,6 +1603,10 @@ label:focus-visible,
     width: 100%;
   }
 
+  .special__panel img {
+    filter: brightness(.6);
+  }
+
   .special__vertical {
     top: 24px;
     font-size: 44px;
@@ -1389,7 +1644,8 @@ label:focus-visible,
     order: -1;
     position: static;
     padding: 56px 16px 32px;
-    font-size: 34px;
+    font-size: clamp(24px, 8.4vw, 34px);
+    letter-spacing: .1em;
     transform: none;
   }
 
@@ -1614,6 +1870,71 @@ label:focus-visible,
 
   .sp-cta__web {
     background: var(--color-red);
+  }
+}
+
+/* =========================================================
+   Responsive（〜374px：小型SP）
+   ========================================================= */
+@media (max-width: 374px) {
+  .header__logo {
+    font-size: 26px;
+  }
+
+  .header__tel-num {
+    font-size: 16px;
+  }
+
+  .fv__catch {
+    font-size: 13px;
+    letter-spacing: .1em;
+  }
+
+  .concept__lead {
+    font-size: 17px;
+  }
+
+  .concept__title {
+    font-size: 32px;
+  }
+
+  .btn {
+    padding: 18px 52px 18px 16px;
+    letter-spacing: .06em;
+  }
+
+  .special__panel {
+    height: 400px;
+  }
+
+  .space__title {
+    font-size: 30px;
+  }
+
+  .sake__body {
+    height: 460px;
+  }
+
+  .sake__title-lg {
+    font-size: 30px;
+  }
+
+  .sake__text {
+    font-size: 12px;
+  }
+
+  .space__points strong {
+    font-size: 20px;
+  }
+
+  .space__points span {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .sp-cta a {
+    font-size: 13px;
+    letter-spacing: .08em;
   }
 }
 
