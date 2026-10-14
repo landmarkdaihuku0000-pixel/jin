@@ -1978,3 +1978,14 @@ label:focus-visible,
     transition: none !important;
   }
 }
+
+/* メニューバーの予約リンク */
+.gnav .gnav__list a.gnav__reserve {
+  background: #b8312f;
+  color: #fff;
+  padding: 0.4em 1.1em;
+  border-radius: 2em;
+}
+.gnav .gnav__list a.gnav__reserve:hover {
+  opacity: 0.85;
+}
