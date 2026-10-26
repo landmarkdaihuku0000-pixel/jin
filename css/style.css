@@ -319,66 +319,17 @@ label:focus-visible,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
   margin: 28px auto 24px;
   font-weight: 400;
 }
 
-/* 陣ロゴ画像（黒の透過PNG）をマスクにして色を付ける。テキストは読み上げ用に残す */
+/* ヒーローのロゴ（陣＋野毛飲み集会所＋落款）。暗い背景用に配色済みの透過PNG */
 .fv__logo {
-  position: relative;
   display: block;
-  color: transparent;
-  font-size: 0;
-}
-
-.fv__logo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
-}
-
-/* 勘亭流に近い太い筆文字（Yuji Boku）で2行表示 */
-.fv__sub {
-  display: block;
-  font-family: "Yuji Boku", var(--font-display);
-  font-size: 48px;
-  font-weight: 400;
-  -webkit-text-stroke: 1.5px var(--color-white);
-  paint-order: stroke fill;
-  line-height: 1.15;
-  letter-spacing: .06em;
-  text-align: center;
-  color: var(--color-white);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, .9);
-}
-
-/* ロゴ背後の円紋 */
-.fv__emblem {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 340px;
-  height: 340px;
-  border: 2px solid rgba(230, 207, 152, .55);
-  border-radius: 50%;
-  box-shadow:
-    inset 0 0 0 8px rgba(0, 0, 0, .35),
-    inset 0 0 0 9px rgba(230, 207, 152, .3);
-  background: radial-gradient(circle, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .15) 70%);
-}
-
-.fv__logo {
-  --logo: url("../images/Jin_logo_touka.png");
-  width: 72%;
-  aspect-ratio: 1254 / 1200;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .9));
-}
-
-.fv__logo::before {
-  background: var(--gold-gradient);
+  width: 400px;
+  max-width: 78vw;
+  height: auto;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .85));
 }
 
 .fv__badge {
@@ -1547,14 +1498,8 @@ label:focus-visible,
     margin: 22px auto 20px;
   }
 
-  .fv__sub {
-    font-size: 38px;
-    -webkit-text-stroke-width: 1.2px;
-  }
-
-  .fv__emblem {
-    width: 260px;
-    height: 260px;
+  .fv__logo {
+    width: 320px;
   }
 
   .fv__badge {
@@ -1908,9 +1853,8 @@ label:focus-visible,
     font-size: 16px;
   }
 
-  .fv__emblem {
-    width: 224px;
-    height: 224px;
+  .fv__logo {
+    width: 270px;
   }
 
   .fv__catch {
