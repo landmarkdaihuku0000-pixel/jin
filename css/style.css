@@ -324,8 +324,7 @@ label:focus-visible,
   font-weight: 400;
 }
 
-/* ロゴ画像（黒の透過PNG）をマスクにして色を付ける。テキストは読み上げ用に残す */
-.fv__sub,
+/* 陣ロゴ画像（黒の透過PNG）をマスクにして色を付ける。テキストは読み上げ用に残す */
 .fv__logo {
   position: relative;
   display: block;
@@ -333,7 +332,6 @@ label:focus-visible,
   font-size: 0;
 }
 
-.fv__sub::before,
 .fv__logo::before {
   content: "";
   position: absolute;
@@ -342,15 +340,17 @@ label:focus-visible,
   mask: var(--logo) center / contain no-repeat;
 }
 
+/* 勘亭流に近い太い筆文字（Reggae One）で2行表示 */
 .fv__sub {
-  --logo: url("../images/Jin_logo_nogenomisyuukaijo.png");
-  width: 150px;
-  aspect-ratio: 401 / 239;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .9));
-}
-
-.fv__sub::before {
-  background: var(--color-white);
+  display: block;
+  font-family: "Reggae One", var(--font-display);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: .06em;
+  text-align: center;
+  color: var(--color-white);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .9);
 }
 
 /* ロゴ背後の円紋 */
@@ -1546,7 +1546,7 @@ label:focus-visible,
   }
 
   .fv__sub {
-    width: 118px;
+    font-size: 32px;
   }
 
   .fv__emblem {
