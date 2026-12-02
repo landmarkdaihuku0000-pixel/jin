@@ -1,0 +1,24 @@
+name: Release zip
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create zip (mdファイルを除外)
+        run: zip -r "$RUNNER_TEMP/jin.zip" . -x "*.md" -x ".git/*" -x ".github/*"
+
+      - name: Publish to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest || gh release create latest --title "最新版" --notes "mainブランチの最新内容を自動でzip化したものです。"
+          gh release upload latest "$RUNNER_TEMP/jin.zip" --clobber
